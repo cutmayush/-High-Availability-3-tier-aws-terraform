@@ -24,3 +24,10 @@ output "db_subnet_ids" {
     aws_subnet.db_b.id
    ]
 }
+
+
+
+output "vpc_id" {
+  description = "ID of the VPC"
+  value       = aws_vpc.main.id
+}
