@@ -3,6 +3,7 @@
 # AWS infrastructure resources and modules
 # will be added in the next steps.
 
+// Attached VPC Module
 
 module "vpc" {
   source = "../../modules/vpc"
@@ -12,6 +13,8 @@ module "vpc" {
 }
 
 
+
+// Attached Security group Module
 
 module "securitygroups" {
   source = "../../modules/securitygroups"
@@ -24,6 +27,8 @@ module "securitygroups" {
 }
 
 
+// Attached Public Application Load Balancer
+
 module "public_alb" {
   source = "../../modules/alb"
 
@@ -33,4 +38,19 @@ module "public_alb" {
 
   project_name = "high-availability-3-tier"
   web_port     = 80
+}
+
+
+// Attached Web Module
+
+module "web" {
+  source = "../../modules/web"
+
+  project_name = "high-availability-3-tier"
+
+  public_subnet_ids     = module.vpc.web_subnet_ids
+  web_security_group_id = module.securitygroups.web_ec2_sg_id
+  web_target_group_arn  = module.public_alb.web_target_group_arn
+
+  instance_type = "t3.micro"
 }
