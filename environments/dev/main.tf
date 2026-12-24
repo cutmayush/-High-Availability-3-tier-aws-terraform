@@ -22,3 +22,15 @@ module "securitygroups" {
   web_port = 80
   app_port = 8080
 }
+
+
+module "public_alb" {
+  source = "../../modules/alb"
+
+  vpc_id                = module.vpc.vpc_id
+  public_subnet_ids     = module.vpc.web_subnet_ids
+  alb_security_group_id = module.securitygroups.public_alb_sg_id
+
+  project_name = "high-availability-3-tier"
+  web_port     = 80
+}
