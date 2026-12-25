@@ -24,6 +24,7 @@ module "securitygroups" {
 
   web_port = 80
   app_port = 8080
+  db_port  = 3306
 }
 
 
@@ -89,3 +90,5 @@ module "app" {
 
   instance_type = "t3.micro"
 }
+
+

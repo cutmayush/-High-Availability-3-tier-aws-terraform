@@ -22,3 +22,9 @@ variable "project_name" {
   description = "Name of the Infrastructure Project"
   type        = string
 }
+
+
+variable "db_port" {
+  description = "MySQL database communication port"
+  type        = number
+}
