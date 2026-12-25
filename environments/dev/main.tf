@@ -72,3 +72,20 @@ module "internal_alb" {
   project_name = "high-availability-3-tier"
   app_port     = 8080
 }
+
+
+
+
+// Attached App Module
+
+module "app" {
+  source = "../../modules/app"
+
+  project_name = "high-availability-3-tier"
+
+  app_subnet_ids        = module.vpc.app_subnet_ids
+  app_security_group_id = module.securitygroups.app_ec2_sg_id
+  app_target_group_arn  = module.internal_alb.app_target_group_arn
+
+  instance_type = "t3.micro"
+}
