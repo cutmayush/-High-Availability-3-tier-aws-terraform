@@ -54,3 +54,21 @@ module "web" {
 
   instance_type = "t3.micro"
 }
+
+
+
+// Attached Internal Application Load Balancer
+
+module "internal_alb" {
+  source = "../../modules/internalalb"
+
+  vpc_id = module.vpc.vpc_id
+
+  app_subnet_ids = module.vpc.app_subnet_ids
+
+  internal_alb_security_group_id = module.securitygroups.internal_alb_sg_id
+
+
+  project_name = "high-availability-3-tier"
+  app_port     = 8080
+}
