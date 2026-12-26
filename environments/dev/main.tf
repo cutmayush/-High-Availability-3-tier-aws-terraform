@@ -92,3 +92,18 @@ module "app" {
 }
 
 
+// RDS Database subnet Group Module
+
+module "rds" {
+  source = "../../modules/rds"
+
+  project_name = "high_availability-3-tier"
+
+
+  db_subnet_ids = module.vpc.db_subnet_ids
+
+  db_sg_id = module.securitygroups.db_sg_id
+
+  db_name     = "appdb"
+  db_username = "dbadmin"
+}
