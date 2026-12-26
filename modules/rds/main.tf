@@ -79,7 +79,7 @@ resource "aws_db_instance" "mysql" {
     Project     = var.project_name
     Tier        = "Database"
     Environment = "dev"
-    ManagedBy   = "Terraform
+    ManagedBy   = "Terraform"
     
   }
 }
