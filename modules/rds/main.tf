@@ -56,7 +56,7 @@ resource "aws_db_instance" "mysql" {
 
 
   # Backup Configuration
-  backup_retention_period  = 7
+  backup_retention_period  = 1
   copy_tags_to_snapshot    = true
 
 

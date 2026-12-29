@@ -28,7 +28,7 @@ data "aws_ami" "amazon_linux" {
 resource "aws_instance" "web" {
   count =2
 
-  ami               = data.aws_ami.amazon_linux.id
+  ami               = "ami-0960c2f9139091f16"
   instance_type     = var.instance_type
 
   subnet_id = var.public_subnet_ids[count.index]
