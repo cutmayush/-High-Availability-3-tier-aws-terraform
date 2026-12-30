@@ -23,3 +23,8 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
+
+variable "iam_instance_profile_name" {
+  description = "IAM instance profile name for SSM access"
+  type        = string
+}

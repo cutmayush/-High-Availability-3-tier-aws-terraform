@@ -29,6 +29,8 @@ resource "aws_instance" "app" {
   ami           = "ami-0960c2f9139091f16"
   instance_type = var.instance_type
 
+   iam_instance_profile = var.iam_instance_profile_name
+
   subnet_id = var.app_subnet_ids[count.index]
 
   vpc_security_group_ids = [

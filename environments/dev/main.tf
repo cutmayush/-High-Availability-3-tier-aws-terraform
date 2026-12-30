@@ -89,6 +89,8 @@ module "app" {
   app_target_group_arn  = module.internal_alb.app_target_group_arn
 
   instance_type = "t3.micro"
+
+  iam_instance_profile_name = module.iam.ec2_ssm_instance_profile_name
 }
 
 
@@ -106,4 +108,14 @@ module "rds" {
 
   db_name     = "appdb"
   db_username = "dbadmin"
+}
+
+
+
+// Attach The IAM MOdule
+
+module "iam" {
+  source = "../../modules/iam"
+
+  project_name = "high-availability-3-tier"
 }
