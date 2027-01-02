@@ -40,23 +40,31 @@ resource "aws_instance" "web" {
   associate_public_ip_address = true
 
   user_data = <<-EOF
-    #!/bin/bash
-    dnf update -y
-    dnf install -y nginx
-    systemctl enable nginx
-    systemctl start nginx
+#!/bin/bash
+set -e
 
-    cat > /usr/share/nginx/html/index.html <<'HTML'
-    <html>
-      <head><title>High Availability Project</title></head>
-      <body>
-        <h1>High Availability 3-Tier AWS Project</h1>
-        <h2>Web Server Running Successfully!</h2>
-        <p>Served by an Amazon Linux EC2 instance with Nginx.</p>
-      </body>
-    </html>
-    HTML
-  EOF
+dnf install -y nginx
+
+cat > /etc/nginx/conf.d/default.conf <<'NGINX'
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://${var.internal_alb_dns_name}:8080;
+
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+NGINX
+
+nginx -t
+systemctl enable --now nginx
+EOF
 
 
 

@@ -53,6 +53,8 @@ module "web" {
   web_security_group_id = module.securitygroups.web_ec2_sg_id
   web_target_group_arn  = module.public_alb.web_target_group_arn
 
+  internal_alb_dns_name = module.internal_alb.internal_alb_dns_name
+
   instance_type = "t3.micro"
 }
 

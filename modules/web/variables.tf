@@ -25,3 +25,8 @@ variable "instance_type" {
   type        = string
   default     = "t3.micro"
 }
+
+variable "internal_alb_dns_name" {
+  description = "DNS name of the internal Application Load Balancer"
+  type        = string
+}

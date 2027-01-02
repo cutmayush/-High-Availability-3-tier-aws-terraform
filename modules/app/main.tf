@@ -39,27 +39,28 @@ resource "aws_instance" "app" {
 
   associate_public_ip_address = false
 
-  user_data = <<-EOF
-    #!/bin/bash
-    dnf update -y
-    dnf install -y nginx
+    user_data = <<-EOF
+#!/bin/bash
+set -e
 
-    cat > /etc/nginx/conf.d/app.conf <<'NGINX'
-    Sserver {
-        listen 8080;
-        server_name _;
+dnf update -y
+dnf install -y nginx
 
-        location / {
-            default_type text/html;
-            return 200 '<html><body><h1>Application Tier Running</h1><p>Served by an Application EC2 
-instance.</p></body></html>';            
-        }
+cat > /etc/nginx/conf.d/app.conf <<'NGINX'
+server {
+    listen 8080;
+    server_name _;
+
+    location / {
+        default_type text/html;
+        return 200 '<html><body><h1>Application Tier Running</h1><p>Served by an Application EC2 instance.</p></body></html>';
     }
-    NGINX
+}
+NGINX
 
-    systemctl enable nginx
-    systemctl start nginx
-  EOF
+nginx -t
+systemctl enable --now nginx
+EOF
 
   metadata_options {
     http_endpoint = "enabled"
