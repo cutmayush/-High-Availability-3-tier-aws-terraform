@@ -1,8 +1,3 @@
-# High Availability 3-Tier AWS Infrastructure
-# Development Environment
-# AWS infrastructure resources and modules
-# will be added in the next steps.
-
 // Attached VPC Module
 
 module "vpc" {
